@@ -1,0 +1,58 @@
+public class A {
+2 public int x;
+3 public A(int x){
+4 this.x=x;}
+5 public int f(){
+6 return x+3;
+7 }
+8 public A g(A a){
+9 return new A(2*x+3*a.x);
+10 }
+11 }
+(a) Quel est l'achage produit par le programme suivant :
+TestA
+1 public class TestA {
+2 public static void main(String[] args){
+3 A u=new A(1);
+4 System.out.println(u.f());
+5 A v=new A(4);
+6 System.out.println(v.f());
+7 A w=u.g(v);
+Feuille 1 Algorithmique et programmation java
+8 System.out.println(w.f());
+9 w.x=3;
+10 System.out.println(w.f());
+11 }
+12 }
+(b) Dessiner l'état de la mémoire juste après l'exécution de la dernière ligne du programme de la question précédente.
+(c) Quel est l'achage produite par le (morceau de) programme suivant :
+A u=new A(5);
+System.out.println(u);
+Proposer une méthode d'instance permettant de rendre plus agréable cet achage.
+(d) À la ligne 2 de la classe A, on remplace public par private. Comment faudrait-il
+modier le programme de la question 1.a pour que la compilation ne provoque pas
+d'erreur ?
+		reponses
+
+pour cette ligne  System.out.println(u.f()); a = 4 ; 
+
+pour cette ligne  System.out.println(v.f()); a = 7 ; 
+
+pour cette ligne  System.out.println(w.f()); a = 17 ;
+
+pour cette ligne  System.out.println(w.f()); a = 6 ; 
+
+A u=new A(5);
+System.out.println(u);ici c'est l'addresse qui sera afficher 
+
+Proposer une méthode d'instance permettant de rendre plus agréable cet achage.
+
+public String toString () {
+		return "A{x=" + x + "}";
+	}
+pour plus d'eclairsissement La différence entre une méthode normale et toString() est que toString() est une méthode spéciale définie dans la classe Object qui sert à fournir une représentation textuelle de l’objet. Elle est appelée automatiquement lorsqu’on utilise l’objet dans un contexte où une chaîne de caractères est attendue, comme System.out.println(objet), alors qu’une méthode normale doit toujours être appelée explicitement sur l’objet.
+
+
+
+
+
